@@ -1,5 +1,44 @@
+# Build and install folders
 build/
 install/
 log/
-*.pyc
+
+# Python
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+*.egg-info/
+
+# Node.js
+node_modules/
+npm-debug.log
+package-lock.json
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# ROS 2 specific
+*.bag
+*.bag.active
+**/COLCON_IGNORE
+
+# Simulation
+*.world~
+*.yaml~
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Credentials
+*.key
+*.pem
+*.crt
+.env
