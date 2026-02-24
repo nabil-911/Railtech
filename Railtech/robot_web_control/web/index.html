@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Robot Control</title>
+  <script src="https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js"></script>
+</head>
+<body>
+
+<h2>Robot Controller</h2>
+
+<button onclick="move(0.3,0)">Forward</button>
+<button onclick="move(-0.3,0)">Back</button>
+<button onclick="move(0,1)">Left</button>
+<button onclick="move(0,-1)">Right</button>
+<button onclick="move(0,0)">Stop</button>
+
+<script>
+const ros = new ROSLIB.Ros({
+  url : 'ws://172.31.131.109:9090'  });
+
+const cmdVel = new ROSLIB.Topic({
+  ros : ros,
+  name : '/cmd_vel',
+  messageType : 'geometry_msgs/msg/Twist'
+});
+
+function move(x,z){
+  const twist = new ROSLIB.Message({
+    linear : {x:x, y:0, z:0},
+    angular : {x:0, y:0, z:z}
+  });
+  cmdVel.publish(twist);
+}
+</script>
+
+</body>
+</html>

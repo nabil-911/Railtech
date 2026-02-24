@@ -1,0 +1,17 @@
+mqtt_bridge:
+  ros__parameters:
+    broker:
+      host: "localhost"
+      port: 1883
+    client:
+      id: "articubot_one_robot"
+      clean_session: false
+    bridge:
+      ros2mqtt:
+        - { ros_topic: "/odom", mqtt_topic: "robot/status/odom", qos: 0 }
+        - { ros_topic: "/battery", mqtt_topic: "robot/status/battery", qos: 0 }
+        - { ros_topic: "/diagnostic/report", mqtt_topic: "robot/diagnostic/report", qos: 0 }
+      mqtt2ros:
+        - { mqtt_topic: "robot/cmd/vel", ros_topic: "/cmd_vel", qos: 1 }
+        - { mqtt_topic: "robot/cmd/emergency", ros_topic: "/emergency_stop", qos: 2 }
+        - { mqtt_topic: "robot/cmd/mode", ros_topic: "/mode_switch", qos: 1 }

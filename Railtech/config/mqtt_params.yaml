@@ -1,0 +1,9 @@
+mqtt_bridge:
+  ros__parameters:
+    broker:
+      host: "localhost"
+      port: 1883
+    client:
+      id: "test"
+      clean_session: false
+    bridge: {}
